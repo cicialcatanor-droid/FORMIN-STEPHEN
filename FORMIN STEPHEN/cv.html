@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV — Formin Choutedjem Stephen</title>
+<link rel="stylesheet" href="CV_Stephen_Formin_Gaming.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  /* ── IMPORT FONTS ── */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600&family=Share+Tech+Mono&display=swap');
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── VARIABLES ── */
+:root {
+  --teal:  #c9a84c;
+  --teal2:  #f0d080;
+  --teal-dim: rgba(0,255,200,0.12);
+  --teal-glow: rgba(0,255,200,0.25);
+  --bg: #080c10;
+  --bg2: #0d1318;
+  --bg3: #111820;
+  --card: #0f1a22;
+  --border:      rgba(201,168,76,0.22);
+  --border2:     rgba(126,207,207,0.14);
+  --text: #cde8f0;
+  --muted: #5a7a88;
+  --white: #e8f4f8;
+}
+
+/* ── BASE ── */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Scanlines overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* ── WRAPPER ── */
+.cv-wrapper {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+/* ── HEADER ── */
+.header {
+  position: relative;
+  padding: 2.5rem 2rem 2rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 0% 50%, rgba(0,255,200,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 60% at 100% 0%, rgba(0,180,255,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Coins décoratifs */
+.header-corner {
+  position: absolute;
+  width: 22px; height: 22px;
+  border-color: var(--teal);
+  border-style: solid;
+}
+.corner-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.corner-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+.corner-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+.corner-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  position: relative;
+}
+.header-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--teal);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  opacity: 0.7;
+}
+.name {
+  font-family: 'Orbitron', monospace;
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+}
+.name span { color: var(--teal); display: block; }
+.subtitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  margin-top: 10px;
+}
+.subtitle em { color: var(--teal2); font-style: normal; }
+
+/* Contacts */
+.contact-list { text-align: right; list-style: none; }
+.contact-list li {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.contact-list li::before {
+  content: '›';
+  color: var(--teal);
+  font-size: 14px;
+  line-height: 1;
+}
+.contact-list li a { color: var(--text); text-decoration: none; }
+.contact-list li a:hover { color: var(--teal); }
+
+/* ── GRID 2 COLONNES ── */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  padding: 1.5rem 1.75rem;
+  position: relative;
+  overflow: hidden;
+}
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--teal) 0%, transparent 60%);
+}
+.card.full { margin-bottom: 1.25rem; }
+
+/* Label de section */
+.sec-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 2.5px;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── PROFIL ── */
+.profil-text {
+  font-size: 14.5px;
+  color: var(--text);
+  line-height: 1.7;
+  font-weight: 400;
+}
+.profil-text strong { color: var(--teal2); font-weight: 600; }
+
+/* ── COMPÉTENCES ── */
+.skill-group { margin-bottom: 14px; }
+.skill-group:last-child { margin-bottom: 0; }
+.skill-category {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  color: var(--teal2);
+  background: var(--teal-dim);
+  letter-spacing: 0.5px;
+  clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+}
+.pill.gray { color: var(--muted); background: transparent; border-color: var(--border2); }
+
+/* Outils */
+.tool-chip {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  padding: 5px 12px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+/* ── LANGUES ── */
+.lang-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border2);
+}
+.lang-item:last-child { border-bottom: none; padding-bottom: 0; }
+.lang-name { font-size: 14px; font-weight: 600; color: var(--white); }
+.lang-bar { display: flex; gap: 4px; }
+.bar-seg {
+  width: 22px; height: 5px;
+  background: var(--border);
+  clip-path: polygon(2px 0%, 100% 0%, calc(100% - 2px) 100%, 0% 100%);
+}
+.bar-seg.on { background: var(--teal); box-shadow: 0 0 6px var(--teal-glow); }
+
+/* ── DIPLÔMES ── */
+.edu-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border2);
+}
+.edu-item:last-child { border-bottom: none; padding-bottom: 0; }
+.edu-icon {
+  width: 38px; height: 38px; min-width: 38px;
+  background: var(--teal-dim);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.edu-title { font-size: 14px; font-weight: 600; color: var(--white); }
+.edu-sub {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* ── EXPÉRIENCES ── */
+.exp-item { padding: 10px 0 10px 14px; position: relative; margin-bottom: 6px; }
+.exp-item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--teal), transparent);
+}
+.exp-title { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 3px; }
+.exp-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* ── CENTRES D'INTÉRÊT ── */
+.interest-tag {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 18px;
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  transition: color 0.2s, border-color 0.2s;
+  cursor: default;
+}
+.interest-tag:hover { color: var(--teal); border-color: var(--border); }
+
+/* ── RÉSEAUX SOCIAUX ── */
+.social-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 1.25rem;
+  padding: 1.25rem 1.75rem;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  position: relative;
+  overflow: hidden;
+}
+.social-bar::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--teal) 0%, transparent 60%);
+}
+.social-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 2.5px;
+  color: var(--teal);
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-right: 6px;
+}
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  padding: 7px 16px;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 1px;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.social-link:hover { color: var(--teal); border-color: var(--border); background: var(--teal-dim); }
+.social-link svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
+.social-link.fb:hover { color: #4f9eff; border-color: rgba(79,158,255,0.4); }
+.social-link.tw:hover { color: #e2e8f0; border-color: rgba(255,255,255,0.3); }
+.social-link.ig:hover { color: #f77737; border-color: rgba(247,119,55,0.4); }
+
+/* ── FOOTER ── */
+.footer-line {
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.footer-line span {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+.footer-line::before, .footer-line::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border2);
+}
+</style>
+</head>
+<body>
+
+<div class="cv-wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-corner corner-tl"></div>
+    <div class="header-corner corner-tr"></div>
+    <div class="header-corner corner-bl"></div>
+    <div class="header-corner corner-br"></div>
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="header-tag">// CURRICULUM VITAE · 2025</div>
+        <h1 class="name">FORMIN CHOUTEDJEM<span>STEPHEN</span></h1>
+        <p class="subtitle">
+          <em>Génie Informatique</em> · IUT Douala · 18 ans
+        </p>
+      </div>
+      <ul class="contact-list">
+        <li>Douala, Cameroun</li>
+        <li>659 290 175 / 675 550 370</li>
+        <li><a href="mailto:cicialcatanor@gmail.com">cicialcatanor@gmail.com</a></li>
+        <li><a href="mailto:deskryn1@gmail.com">deskryn1@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PROFIL -->
+  <div class="card full">
+    <div class="sec-label">Profil</div>
+    <p class="profil-text">
+      Jeune étudiant de <strong>18 ans</strong> en Génie Informatique à l'IUT de Douala.
+      Passionné par le <strong>développement web</strong>, l'<strong>architecture 3D</strong>
+      et la gestion de projets numériques. Solides compétences en administration des systèmes
+      et coordination d'équipes. Bilingue <strong>français / anglais</strong>.
+    </p>
+  </div>
+
+  <!-- COMPÉTENCES + LANGUES -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="sec-label">Compétences techniques</div>
+      <div class="skill-group">
+        <div class="skill-category">Langages</div>
+        <div class="pills">
+          <span class="pill">JavaScript</span>
+          <span class="pill">Python</span>
+          <span class="pill gray">C++</span>
+          <span class="pill gray">Unity</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-category">Web</div>
+        <div class="pills">
+          <span class="pill">HTML / CSS</span>
+          <span class="pill">Node.js</span>
+          <span class="pill gray">Frontend</span>
+          <span class="pill gray">Backend</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-category">3D &amp; Design</div>
+        <div class="pills">
+          <span class="pill gray">Blender</span>
+          <span class="pill gray">Unreal Engine</span>
+          <span class="pill gray">Modélisation</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-category">Outils</div>
+        <div class="pills">
+          <span class="tool-chip">VS Code</span>
+          <span class="tool-chip">Blender</span>
+          <span class="tool-chip">Node.js</span>
+          <span class="tool-chip">Git</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Langues</div>
+      <div class="lang-item">
+        <span class="lang-name">Français</span>
+        <div class="lang-bar">
+          <div class="bar-seg on"></div><div class="bar-seg on"></div>
+          <div class="bar-seg on"></div><div class="bar-seg on"></div>
+          <div class="bar-seg on"></div>
+        </div>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">Anglais</span>
+        <div class="lang-bar">
+          <div class="bar-seg on"></div><div class="bar-seg on"></div>
+          <div class="bar-seg on"></div><div class="bar-seg on"></div>
+          <div class="bar-seg"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem">
+        <div class="sec-label">Diplômes</div>
+        <div class="edu-item">
+          <div class="edu-icon">🎓</div>
+          <div>
+            <div class="edu-title">GCE Ordinary Level</div>
+            <div class="edu-sub">General Certificate of Education</div>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-icon">🏅</div>
+          <div>
+            <div class="edu-title">GCE Advanced Level</div>
+            <div class="edu-sub">General Certificate of Education</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPÉRIENCES -->
+  <div class="card full">
+    <div class="sec-label">Expériences &amp; Savoir-faire</div>
+    <div class="exp-item">
+      <div class="exp-title">Développement web Frontend &amp; Backend</div>
+      <div class="exp-desc">Conception d'interfaces utilisateur et logique serveur (HTML/CSS, JavaScript, Node.js).</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-title">Modélisation &amp; Architecture 3D</div>
+      <div class="exp-desc">Création de modèles immobiliers avec Blender &amp; Unreal Engine.</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-title">Gestion de projets numériques</div>
+      <div class="exp-desc">Coordination d'équipes et suivi de projets informatiques.</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-title">Communication &amp; Travail en équipe</div>
+      <div class="exp-desc">Sens du service, rigueur et respect des consignes.</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-title">Veille technologique</div>
+      <div class="exp-desc">Suivi des évolutions dans le domaine gaming &amp; tech.</div>
+    </div>
+  </div>
+
+  <!-- INTÉRÊTS -->
+  <div class="card full">
+    <div class="sec-label">Centres d'intérêt</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <span class="interest-tag">⚙ Informatique</span>
+      <span class="interest-tag">◈ Développement web</span>
+      <span class="interest-tag">◻ Design 2D / 3D</span>
+      <span class="interest-tag">▶ Gaming</span>
+      <span class="interest-tag">♪ Musique &amp; Danse</span>
+      <span class="interest-tag">◉ Réseaux sociaux</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-line">
+    <span>FORMIN CHOUTEDJEM STEPHEN · CV · 2025</span>
+  </div>
+
+</div>
+</body>
+</html>
